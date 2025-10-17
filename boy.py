@@ -34,13 +34,13 @@ class AutoRun:
 
     def do(self):
         self.boy.frame = (self.boy.frame + 1) % 8
-        if 25 < self.boy.x < 775:
+        if 50 < self.boy.x < 750:
             self.boy.x += 10 * self.boy.dir
         else:
             if self.boy.dir == 1:
-                self.boy.x = 774
+                self.boy.x = 749
             else:
-                self.boy.x = 26
+                self.boy.x = 51
             self.boy.dir *= -1
             self.boy.face_dir *= -1
         if get_time() - self.boy.wait_start_time > 5: # 5초 대기
@@ -49,9 +49,9 @@ class AutoRun:
 
     def draw(self):
         if self.boy.face_dir == 1:  # right
-            self.boy.image.clip_draw(self.boy.frame * 100, 100, 100, 100, self.boy.x, self.boy.y, 200, 200)
+            self.boy.image.clip_draw(self.boy.frame * 100, 100, 100, 100, self.boy.x, self.boy.y + 30, 200, 200)
         else:  # face_dir == -1: # left
-            self.boy.image.clip_draw(self.boy.frame * 100, 0, 100, 100, self.boy.x, self.boy.y, 200, 200)
+            self.boy.image.clip_draw(self.boy.frame * 100, 0, 100, 100, self.boy.x, self.boy.y + 30, 200, 200)
 
 class Run:
     def __init__(self, boy):
