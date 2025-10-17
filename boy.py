@@ -154,7 +154,7 @@ class Boy:
                 self.SLEEP  : { space_down: self.IDLE },
                 self.IDLE   : { a_down: self.AUTO_RUN, left_up: self.RUN, right_up:self.RUN, time_out: self.SLEEP, right_down: self.RUN, left_down: self.RUN},
                 self.RUN    : { right_down : self.IDLE, left_down : self.IDLE, right_up : self.IDLE, left_up : self.IDLE},
-                self.AUTO_RUN : {},
+                self.AUTO_RUN : { right_down: self.RUN, left_down: self.RUN},
             }
         )
 
