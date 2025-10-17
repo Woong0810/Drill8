@@ -34,9 +34,16 @@ class AutoRun:
 
     def do(self):
         self.boy.frame = (self.boy.frame + 1) % 8
-        if 25 <= self.boy.x <= 775:
+        if 25 < self.boy.x < 775:
             self.boy.x += 5 * self.boy.dir
-        if get_time() - self.boy.wait_start_time > 2: # 5초 대기
+        else:
+            if self.boy.dir == 1:
+                self.boy.x = 774
+            else:
+                self.boy.x = 26
+            self.boy.dir *= -1
+            self.boy.face_dir *= -1
+        if get_time() - self.boy.wait_start_time > 5: # 5초 대기
             #TIME_OUT 이벤트 발생
             self.boy.state_machine.handle_state_event(('TIME_OUT', 0))
 
