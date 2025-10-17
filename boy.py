@@ -35,7 +35,7 @@ class AutoRun:
     def do(self):
         self.boy.frame = (self.boy.frame + 1) % 8
         if 25 < self.boy.x < 775:
-            self.boy.x += 5 * self.boy.dir
+            self.boy.x += 10 * self.boy.dir
         else:
             if self.boy.dir == 1:
                 self.boy.x = 774
@@ -49,9 +49,9 @@ class AutoRun:
 
     def draw(self):
         if self.boy.face_dir == 1:  # right
-            self.boy.image.clip_draw(self.boy.frame * 100, 100, 100, 100, self.boy.x, self.boy.y)
+            self.boy.image.clip_draw(self.boy.frame * 100, 100, 100, 100, self.boy.x, self.boy.y, 200, 200)
         else:  # face_dir == -1: # left
-            self.boy.image.clip_draw(self.boy.frame * 100, 0, 100, 100, self.boy.x, self.boy.y)
+            self.boy.image.clip_draw(self.boy.frame * 100, 0, 100, 100, self.boy.x, self.boy.y, 200, 200)
 
 class Run:
     def __init__(self, boy):
