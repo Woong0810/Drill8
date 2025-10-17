@@ -18,6 +18,30 @@ def right_up(e):
     return e[0] == 'INPUT' and e[1].type == SDL_KEYUP and e[1].key == SDLK_RIGHT
 def left_up(e):
     return e[0] == 'INPUT' and e[1].type == SDL_KEYUP and e[1].key == SDLK_LEFT
+def a_down(e):
+
+class AutoRun:
+    def __init__(self, boy):
+        self.boy = boy
+
+    def enter(self, e):
+        if right_down(e) or left_up(e):
+            self.boy.dir = 1; self.boy.face_dir = 1
+        elif left_down(e) or right_up(e):
+            self.boy.dir = -1; self.boy.face_dir = -1
+
+    def exit(self, e):
+        pass
+
+    def do(self):
+        self.boy.frame = (self.boy.frame + 1) % 8
+        self.boy.x += 5 * self.boy.dir
+
+    def draw(self):
+        if self.boy.face_dir == 1:  # right
+            self.boy.image.clip_draw(self.boy.frame * 100, 100, 100, 100, self.boy.x, self.boy.y)
+        else:  # face_dir == -1: # left
+            self.boy.image.clip_draw(self.boy.frame * 100, 0, 100, 100, self.boy.x, self.boy.y)
 
 class Run:
     def __init__(self, boy):
@@ -122,13 +146,14 @@ class Boy:
         self.IDLE = Idle(self)
         self.SLEEP = Sleep(self)
         self.RUN = Run(self)
+        self.AUTO_RUN = AutoRun(self)
         self.state_machine = StateMachine(
             self.IDLE,
        {
                 self.SLEEP  : { space_down: self.IDLE },
-                self.IDLE   : { left_up: self.RUN, right_up:self.RUN, time_out: self.SLEEP, right_down: self.RUN, left_down: self.RUN},
+                self.IDLE   : { a_down: self.AUTO_RUN, left_up: self.RUN, right_up:self.RUN, time_out: self.SLEEP, right_down: self.RUN, left_down: self.RUN},
                 self.RUN    : { right_down : self.IDLE, left_down : self.IDLE, right_up : self.IDLE, left_up : self.IDLE},
-
+                self.AUTO_RUN : {},
             }
         )
 
